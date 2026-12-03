@@ -24,7 +24,7 @@ function CreateCardForm() {
 
         async function loadUsers() {
             try {
-                const idpUsers = await getIdPAllUsers(auth.connectedUser.accessToken);
+                const idpUsers = (await getIdPAllUsers(auth.connectedUser.accessToken)).content;
 
                 if (isActive) {
                     setUsers(idpUsers);
